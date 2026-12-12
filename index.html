@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template blog menu samping</title>
+<meta name="claude:search" content="Template halaman blog dengan header berisi logo, kotak pencarian dan tombol menu yang membuka panel menu geser dari kanan dengan latar gelap. Menu, warna, nama situs dan halaman teks diatur dari halaman Setelan terpisah. Ada artikel unggulan, daftar artikel per kategori, form komentar dan footer, bernuansa biru laut mirip tema blog WordPress.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--utama:#0f5fa8;--gelap:#0b3f73;--aksen:#ffb81c;--bg:light-dark(#e6f1fa,#0a1824);--ink:light-dark(#10233a,#e4eef7);--card:light-dark(#fff,#10263a);--mut:light-dark(#4d6378,#9fb3c6);--line:light-dark(#d3e2ef,#1f3a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="atas">
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,var(--gelap),var(--utama));border-bottom:4px solid var(--aksen);color:#fff}
+.logo{display:flex;align-items:center;gap:8px;font:900 22px Archivo,sans-serif;text-decoration:none;flex:1}
+.logo svg{flex:none}
+.cari{flex:2;max-width:480px;display:flex;background:#fff;border-radius:10px;overflow:hidden}
+.cari input{flex:1;border:0;padding:10px 12px;font-size:16px;color:#10233a;background:none;outline:none}
+.cari button{border:0;background:none;width:44px;color:var(--utama);cursor:pointer}
+.ujung{flex:1;display:flex;justify-content:flex-end}
+.btn-menu{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;display:grid;place-items:center}
+@media(max-width:600px){.logo span{display:none}.logo,.ujung{flex:none}}
+</style>
+<header class="top">
+  <a class="logo" href="#">
+    <svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="var(--aksen)"/><path d="M7 22c4-6 7-6 10 0s6 6 10 0" stroke="var(--gelap)" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="17" cy="11" r="3.5" fill="var(--gelap)"/></svg>
+    <span id="namaSitus">OMBAK</span>
+  </a>
+  <form class="cari" id="formCari" role="search">
+    <input type="search" id="q" placeholder="Cari artikel…" aria-label="Cari artikel">
+    <button aria-label="Cari"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </form>
+  <div class="ujung">
+    <button class="btn-menu" id="bukaMenu" aria-label="Buka menu" aria-controls="laci" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="3.5"/><rect x="14" y="3" width="7" height="7" rx="3.5"/><rect x="3" y="14" width="7" height="7" rx="3.5"/><rect x="14" y="14" width="7" height="7" rx="3.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto 32px}
+.hero{background:var(--utama);color:#fff;text-align:center;padding:48px 20px 36px}
+.kat{display:inline-block;font:700 13px Archivo,sans-serif;background:var(--aksen);color:var(--gelap);padding:4px 12px;border-radius:99px;text-decoration:none}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:900;margin:14px 0 18px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:14px}
+.gbr{background:var(--gelap);padding:24px 16px}
+.gbr svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto;border-radius:14px;border:2px solid var(--aksen)}
+.isi{background:var(--card);padding:28px 20px;font-size:17px}
+.isi p{max-width:68ch;margin:0 auto 16px}
+.contoh{font-size:13px;color:var(--mut);text-align:center}
+</style>
+<main id="beranda">
+<article class="wrap">
+  <div class="hero">
+    <a class="kat" href="#daftar">TUTORIAL</a>
+    <h1>Membuat Menu Geser di HP</h1>
+    <div class="meta"><span>👤 Oleh Admin</span><span>📅 13 Desember 2026</span><span>💬 <b id="jmlKomen">0</b> komentar</span><span>⭐ Artikel unggulan</span></div>
+  </div>
+  <div class="gbr">
+    <svg viewBox="0 0 860 420" role="img" aria-label="Ilustrasi ponsel dengan menu geser">
+      <rect width="860" height="420" fill="var(--utama)"/>
+      <circle cx="690" cy="90" r="46" fill="var(--aksen)"/>
+      <path d="M0 300c80-40 160-40 240 0s160 40 240 0 160-40 240 0 100 30 140 10v110H0z" fill="var(--gelap)" opacity=".6"/>
+      <path d="M0 340c80-30 160-30 240 0s160 30 240 0 160-30 240 0 100 25 140 8v72H0z" fill="var(--gelap)"/>
+      <g transform="translate(300 40)">
+        <rect width="200" height="360" rx="28" fill="#10233a"/>
+        <rect x="10" y="14" width="180" height="332" rx="20" fill="#e6f1fa"/>
+        <rect x="10" y="14" width="180" height="40" rx="20" fill="var(--utama)"/><rect x="10" y="34" width="180" height="20" fill="var(--utama)"/>
+        <rect x="24" y="70" width="80" height="12" rx="6" fill="#9fb3c6"/><rect x="24" y="92" width="60" height="12" rx="6" fill="#9fb3c6"/><rect x="24" y="120" width="70" height="80" rx="8" fill="#c7dbec"/>
+        <rect x="96" y="54" width="94" height="292" fill="var(--gelap)"/>
+        <g fill="#fff"><rect x="110" y="74" width="66" height="10" rx="5"/><rect x="110" y="104" width="56" height="10" rx="5"/><rect x="110" y="134" width="62" height="10" rx="5"/><rect x="110" y="164" width="50" height="10" rx="5"/><rect x="110" y="194" width="60" height="10" rx="5"/></g>
+        <rect x="110" y="224" width="58" height="10" rx="5" fill="var(--aksen)"/>
+      </g>
+      <path d="M560 210h-40" stroke="var(--aksen)" stroke-width="10" stroke-linecap="round"/><path d="M520 192l-26 18 26 18z" fill="var(--aksen)"/>
+    </svg>
+  </div>
+  <div class="isi">
+    <p>Tekan tombol bulat empat di kanan atas untuk membuka menu. Isi menu, tujuan link, warna dan nama situs diatur dari halaman <a href="admin.html"><b>Setelan</b></a>.</p>
+    <p class="contoh">Semua teks dan artikel di halaman ini hanya contoh.</p>
+  </div>
+</article>
+
+<style>
+.sec{max-width:1000px;margin:0 auto 32px;padding:0 16px}
+.sec h2{font-size:30px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.kartu{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.kartu .w{height:110px}
+.kartu .t{padding:14px 16px 18px}
+.kartu small{font-weight:700;color:var(--utama);font-size:13px}
+.kartu h3{font-size:20px;margin:6px 0 8px}
+.kartu p{margin:0;color:var(--mut);font-size:15px}
+.kosong{color:var(--mut)}
+</style>
+<section class="sec" id="daftar">
+  <h2 id="judulDaftar">Artikel terbaru</h2>
+  <div class="grid" id="grid"></div>
+  <p class="kosong" id="kosong" hidden>Tidak ada artikel yang cocok.</p>
+</section>
+
+<style>
+.komen{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:22px 18px}
+.komen h2{font-size:26px;margin-bottom:6px}
+.ket{color:var(--mut);font-size:14px;margin:0 0 14px}
+.komen label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.komen input[type=text],.komen input[type=email],.komen textarea{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.cek{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}
+.cek input{width:20px;height:20px;margin-top:2px;flex:none}
+.kirim{min-height:46px;padding:0 24px;border:0;border-radius:10px;background:var(--utama);color:#fff;font-weight:700;cursor:pointer;margin-top:12px}
+.listk{list-style:none;padding:0;margin:20px 0 0}
+.listk li{border-top:1px solid var(--line);padding:12px 0}
+.listk b{display:block}
+.pesan{color:var(--utama);font-weight:600;min-height:1.5em;margin:10px 0 0}
+</style>
+<section class="sec">
+  <div class="komen">
+    <h2>Tinggalkan komentar</h2>
+    <p class="ket">Email kamu tidak akan ditampilkan. Kolom bertanda * wajib diisi.</p>
+    <form id="formKomen">
+      <label for="kTeks">Komentar *</label>
+      <textarea id="kTeks" rows="5" maxlength="2000" required></textarea>
+      <div class="dua">
+        <div><label for="kNama">Nama *</label><input type="text" id="kNama" required></div>
+        <div><label for="kEmail">Email *</label><input type="email" id="kEmail" required></div>
+      </div>
+      <label for="kWeb">Website</label><input type="text" id="kWeb">
+      <label class="cek"><input type="checkbox" id="kSimpan"> Simpan nama, email, dan website di browser ini untuk komentar berikutnya.</label>
+      <button class="kirim">Kirim komentar</button>
+      <p class="pesan" id="pesan" aria-live="polite"></p>
+    </form>
+    <ul class="listk" id="listKomen"></ul>
+  </div>
+</section>
+</main>
+
+<style>
+.hal{max-width:820px;margin:0 auto;padding:0 0 40px}
+.hal .hero{text-align:left}
+.hal .isi p{margin:0 0 16px}
+.balik{display:inline-block;margin-top:8px;color:var(--utama);font-weight:700}
+</style>
+<main id="halaman" class="hal" hidden>
+  <div class="hero"><h1 id="halJudul"></h1></div>
+  <div class="isi"><div id="halIsi"></div><a class="balik" href="#">← Kembali ke beranda</a></div>
+</main>
+
+<style>
+.kaki{background:var(--gelap);color:#dbe8f4;padding:28px 16px}
+.kaki .in{max-width:1000px;margin:0 auto}
+.kaki p{margin:0 0 16px;max-width:68ch}
+.bawah{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:14px}
+.bawah a{color:var(--aksen);font-weight:700;text-decoration:none}
+</style>
+<footer class="kaki">
+  <div class="in">
+    <p id="deskripsi"></p>
+    <div class="bawah"><span id="footerTeks"></span><a href="admin.html">Setelan</a><a href="#atas">Kembali ke atas ↑</a></div>
+  </div>
+</footer>
+
+<style>
+.gelapan{position:fixed;inset:0;z-index:20;background:rgba(3,15,28,.6);opacity:0;visibility:hidden;transition:.3s}
+.laci{position:fixed;top:0;right:0;bottom:0;z-index:21;width:min(320px,85vw);background:var(--utama);color:#fff;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
+body.buka .gelapan{opacity:1;visibility:visible}
+body.buka .laci{transform:none}
+body.buka{overflow:hidden}
+.laci-atas{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--gelap);font:700 16px Archivo,sans-serif}
+.tutup{width:44px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
+.laci nav a{display:block;text-align:center;padding:16px;font:700 15px Archivo,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22)}
+.laci nav a:hover,.laci nav a.aktif{background:var(--gelap);color:var(--aksen)}
+</style>
+<div class="gelapan" id="gelapan"></div>
+<aside class="laci" id="laci" aria-label="Menu" aria-hidden="true">
+  <div class="laci-atas"><span>MENU</span><button class="tutup" id="tutupMenu" aria-label="Tutup menu">←</button></div>
+  <nav id="nav"></nav>
+</aside>
+
+<script src="config.js"></script>
+<script>
+{
+/* Artikel contoh. Kategori harus sama dengan "tujuan" menu bertipe kategori. */
+const pos=[
+ {k:"Tutorial",j:"Membuat menu geser di HP",d:"Panel menu dari kanan dengan latar gelap, cukup HTML, CSS dan sedikit JavaScript.",c:"#1677c9"},
+ {k:"Backend",j:"Google Sheets sebagai database",d:"Simpan data form ke Sheets lewat Apps Script tanpa server sendiri.",c:"#0b3f73"},
+ {k:"Tips HP",j:"Ngoding nyaman tanpa laptop",d:"Editor, keyboard dan cara uji halaman langsung di ponsel.",c:"#2a9d8f"},
+ {k:"Desain",j:"Memilih warna untuk tema",d:"Satu warna utama, satu pendukung, satu aksen yang tegas.",c:"#ffb81c"},
+ {k:"Tutorial",j:"Upload situs ke GitHub Pages",d:"Langkah dari repositori kosong sampai situs bisa dibuka.",c:"#e76f51"},
+ {k:"Backend",j:"Membuat Web App Apps Script",d:"Deploy, atur akses, lalu panggil dari halaman dengan fetch.",c:"#3a86ff"}
+];
+const $=id=>document.getElementById(id);
+let S=null, kat="Semua";
+
+function tampilArtikel(){
+  const q=$("q").value.trim().toLowerCase();
+  const hasil=pos.filter(p=>(kat==="Semua"||p.k.toLowerCase()===kat.toLowerCase())&&(p.j+" "+p.d).toLowerCase().includes(q));
+  $("grid").innerHTML=hasil.map(p=>`<div class="kartu"><div class="w" style="background:${esc(p.c)}"></div><div class="t"><small>${esc(p.k.toUpperCase())}</small><h3>${esc(p.j)}</h3><p>${esc(p.d)}</p></div></div>`).join("");
+  $("kosong").hidden=hasil.length>0;
+  $("judulDaftar").textContent=kat==="Semua"?"Artikel terbaru":"Kategori: "+kat;
+}
+
+function renderMenu(){
+  const hash=location.hash.slice(1);
+  $("nav").innerHTML=S.menu.filter(m=>m.tampil!==false).map((m,i)=>{
+    if(m.tipe==="kategori"){
+      const aktif=!hash&&kat===m.tujuan?"aktif":"";
+      return `<a href="#" data-kat="${esc(m.tujuan)}" class="${aktif}">${esc(m.label)}</a>`;
+    }
+    if(m.tipe==="halaman"){
+      return `<a href="#${esc(m.tujuan)}" class="${hash===m.tujuan?"aktif":""}">${esc(m.label)}</a>`;
+    }
+    const baru=m.tabBaru?' target="_blank" rel="noopener"':"";
+    return `<a href="${esc(linkAman(m.tujuan))}"${baru}>${esc(m.label)} ↗</a>`;
+  }).join("");
+}
+
+function rute(){
+  const id=location.hash.slice(1);
+  const h=S.halaman.find(x=>x.id===id);
+  $("beranda").hidden=!!h; $("halaman").hidden=!h;
+  if(h){
+    $("halJudul").textContent=h.judul;
+    $("halIsi").innerHTML=String(h.isi||"").split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
+    scrollTo(0,0);
+  }
+  renderMenu();
+}
+
+const btn=$("bukaMenu");
+function setBuka(b){
+  document.body.classList.toggle("buka",b);
+  btn.setAttribute("aria-expanded",b);$("laci").setAttribute("aria-hidden",!b);
+}
+btn.addEventListener("click",()=>{setBuka(true);$("tutupMenu").focus()});
+$("tutupMenu").addEventListener("click",()=>{setBuka(false);btn.focus()});
+$("gelapan").addEventListener("click",()=>setBuka(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setBuka(false)});
+$("nav").addEventListener("click",e=>{
+  const a=e.target.closest("a");if(!a)return;
+  if(a.dataset.kat!==undefined){
+    e.preventDefault();kat=a.dataset.kat;$("q").value="";
+    if(location.hash)history.pushState("",document.title,location.pathname);
+    rute();tampilArtikel();setBuka(false);
+    setTimeout(()=>$(kat==="Semua"?"atas":"daftar").scrollIntoView(),50);return;
+  }
+  setBuka(false);
+});
+addEventListener("hashchange",rute);
+$("formCari").addEventListener("submit",e=>{e.preventDefault();kat="Semua";if(location.hash)location.hash="";tampilArtikel();$("daftar").scrollIntoView()});
+$("q").addEventListener("input",tampilArtikel);
+
+/* komentar (contoh lokal) */
+const komen=[];
+try{const ig=JSON.parse(localStorage.getItem("situs-identitas")||"null");if(ig){$("kNama").value=ig.n||"";$("kEmail").value=ig.e||"";$("kWeb").value=ig.w||"";$("kSimpan").checked=true}}catch(e){}
+$("formKomen").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("kNama").value.trim(),t=$("kTeks").value.trim();
+  if(!n||!t||!$("kEmail").checkValidity()){$("pesan").textContent="Lengkapi komentar, nama dan email yang valid.";return}
+  komen.unshift({n,t});
+  try{if($("kSimpan").checked)localStorage.setItem("situs-identitas",JSON.stringify({n,e:$("kEmail").value,w:$("kWeb").value}));else localStorage.removeItem("situs-identitas")}catch(err){}
+  $("listKomen").innerHTML=komen.map(k=>`<li><b>${esc(k.n)}</b>${esc(k.t)}</li>`).join("");
+  $("jmlKomen").textContent=komen.length;$("kTeks").value="";
+  $("pesan").textContent="Komentar ditambahkan (contoh, belum tersimpan ke server).";
+});
+
+muatSetelan().then(s=>{
+  S=s;
+  terapkanWarna(S.situs);
+  $("namaSitus").textContent=S.situs.nama;
+  document.title=S.situs.nama;
+  $("deskripsi").textContent=S.situs.deskripsi;
+  $("footerTeks").textContent=S.situs.footer;
+  rute();tampilArtikel();
+});
+}
+</script>
+</body>
+</html>

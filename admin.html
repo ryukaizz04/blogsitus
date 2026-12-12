@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setelan situs</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--utama:#0f5fa8;--gelap:#0b3f73;--aksen:#ffb81c;--bg:light-dark(#eef3f8,#0a1824);--ink:light-dark(#10233a,#e4eef7);--card:light-dark(#fff,#10263a);--mut:light-dark(#4d6378,#9fb3c6);--line:light-dark(#d3e2ef,#1f3a52);--merah:#d63b2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2{font-family:Archivo,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;font-weight:700;cursor:pointer;background:var(--line);color:var(--ink)}
+.btn.utama{background:var(--utama);color:#fff}
+.btn.hapus{background:none;color:var(--merah);border:1.5px solid var(--merah)}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(90deg,var(--gelap),var(--utama));color:#fff;border-bottom:4px solid var(--aksen);padding:18px 16px}
+.top .in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:30px}
+.top a{color:#fff;font-weight:700}
+.mode{max-width:860px;margin:14px auto 0;padding:10px 14px;border-radius:10px;font-size:14px;background:light-dark(#fff4d6,#3a2e0c);border:1px solid var(--aksen)}
+.mode.on{background:light-dark(#e2f5ea,#0f3320);border-color:#2a9d63}
+</style>
+<header class="top"><div class="in"><h1>Setelan situs</h1><a href="index.html">Lihat situs →</a></div></header>
+<div style="padding:0 16px"><p class="mode" id="mode"></p></div>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.blok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.blok h2{font-size:22px;margin-bottom:4px}
+.blok>p{color:var(--mut);font-size:14px;margin:0 0 14px}
+.f{margin-bottom:12px}
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiga input{height:48px;padding:4px}
+</style>
+<main class="wrap">
+  <section class="blok">
+    <h2>Info situs</h2>
+    <p>Nama, teks footer dan warna tema.</p>
+    <div class="f"><label for="sNama">Nama situs</label><input id="sNama"></div>
+    <div class="f"><label for="sDesk">Deskripsi di footer</label><textarea id="sDesk" rows="2"></textarea></div>
+    <div class="f"><label for="sFoot">Teks hak cipta</label><input id="sFoot"></div>
+    <div class="tiga">
+      <div><label for="cUtama">Warna utama</label><input type="color" id="cUtama"></div>
+      <div><label for="cGelap">Warna gelap</label><input type="color" id="cGelap"></div>
+      <div><label for="cAksen">Warna aksen</label><input type="color" id="cAksen"></div>
+    </div>
+  </section>
+
+<style>
+.item{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--bg)}
+.item.mati{opacity:.55}
+.baris{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+@media(max-width:520px){.baris{grid-template-columns:minmax(0,1fr)}}
+.aksi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aksi .cek{display:flex;align-items:center;gap:8px;font-weight:400;margin:0 8px 0 0;min-height:44px}
+.aksi .cek input{width:22px;height:22px}
+.aksi .kanan{margin-left:auto;display:flex;gap:8px}
+.kecil{width:44px;padding:0}
+.no{font:700 13px Archivo,sans-serif;color:var(--utama);margin-bottom:8px}
+.bantu{font-size:13px;color:var(--mut);margin-top:4px}
+</style>
+  <section class="blok">
+    <h2>Menu</h2>
+    <p>Atur nama tombol dan ke mana tujuannya. Urutan di sini sama dengan urutan di menu samping.</p>
+    <div id="listMenu"></div>
+    <button class="btn" id="tambahMenu">+ Tambah menu</button>
+  </section>
+
+  <section class="blok">
+    <h2>Halaman</h2>
+    <p>Halaman teks yang bisa dibuka dari menu bertipe "Halaman". Pisahkan paragraf dengan baris kosong.</p>
+    <div id="listHal"></div>
+    <button class="btn" id="tambahHal">+ Tambah halaman</button>
+  </section>
+
+  <section class="blok">
+    <h2>Cadangan</h2>
+    <p>Salin semua setelan sebagai teks, atau kembalikan ke bawaan.</p>
+    <div class="aksi">
+      <button class="btn" id="salinJson">Salin setelan</button>
+      <button class="btn hapus" id="reset">Kembalikan ke bawaan</button>
+    </div>
+    <div id="konfirmReset" hidden style="margin-top:12px">
+      <p style="margin:0 0 8px">Semua perubahan akan diganti setelan bawaan (belum tersimpan sampai kamu tekan Simpan).</p>
+      <div class="aksi"><button class="btn hapus" id="yaReset">Ya, kembalikan</button><button class="btn" id="batalReset">Batal</button></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.simpanbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;z-index:5}
+.simpanbar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.simpanbar input{flex:1 1 160px;width:auto}
+.simpanbar .btn{flex:none}
+.status{flex-basis:100%;margin:0;font-size:14px;font-weight:600;min-height:1.2em}
+.status.err{color:var(--merah)}.status.ok{color:#2a9d63}
+</style>
+<div class="simpanbar"><div class="in">
+  <input type="password" id="sandi" placeholder="Sandi admin" aria-label="Sandi admin" autocomplete="current-password">
+  <button class="btn utama" id="simpan">Simpan</button>
+  <p class="status" id="status" aria-live="polite"></p>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let S=null, ubah=false;
+
+/* ---------- MENU ---------- */
+function tujuanHTML(m,i){
+  if(m.tipe==="halaman"){
+    const opsi=S.halaman.map(h=>`<option value="${esc(h.id)}" ${h.id===m.tujuan?"selected":""}>${esc(h.judul||h.id)}</option>`).join("");
+    return `<label for="mt${i}">Halaman tujuan</label><select id="mt${i}" data-i="${i}" data-f="tujuan">${opsi||'<option value="">(buat halaman dulu)</option>'}</select>`;
+  }
+  if(m.tipe==="link"){
+    return `<label for="mt${i}">Alamat link</label><input id="mt${i}" data-i="${i}" data-f="tujuan" value="${esc(m.tujuan)}" placeholder="https://... atau promo.html" inputmode="url"><div class="bantu">Bisa link luar atau file .html lain di situs kamu.</div>`;
+  }
+  return `<label for="mt${i}">Nama kategori</label><input id="mt${i}" data-i="${i}" data-f="tujuan" value="${esc(m.tujuan)}" placeholder="Semua = tampilkan semua artikel"><div class="bantu">Tulis "Semua" untuk beranda.</div>`;
+}
+function renderMenu(){
+  $("listMenu").innerHTML=S.menu.map((m,i)=>`
+  <div class="item ${m.tampil===false?"mati":""}">
+    <div class="no">MENU ${i+1}</div>
+    <div class="baris">
+      <div><label for="ml${i}">Nama tombol</label><input id="ml${i}" data-i="${i}" data-f="label" value="${esc(m.label)}"></div>
+      <div><label for="mp${i}">Tipe</label><select id="mp${i}" data-i="${i}" data-f="tipe">
+        <option value="kategori" ${m.tipe==="kategori"?"selected":""}>Kategori artikel</option>
+        <option value="halaman" ${m.tipe==="halaman"?"selected":""}>Halaman</option>
+        <option value="link" ${m.tipe==="link"?"selected":""}>Link</option>
+      </select></div>
+    </div>
+    <div class="f">${tujuanHTML(m,i)}</div>
+    <div class="aksi">
+      <label class="cek"><input type="checkbox" data-i="${i}" data-f="tampil" ${m.tampil!==false?"checked":""}> Tampil</label>
+      ${m.tipe==="link"?`<label class="cek"><input type="checkbox" data-i="${i}" data-f="tabBaru" ${m.tabBaru?"checked":""}> Buka di tab baru</label>`:""}
+      <span class="kanan">
+        <button class="btn kecil" data-naik="${i}" aria-label="Naikkan menu ${i+1}" ${i===0?"disabled":""}>↑</button>
+        <button class="btn kecil" data-turun="${i}" aria-label="Turunkan menu ${i+1}" ${i===S.menu.length-1?"disabled":""}>↓</button>
+        <button class="btn hapus" data-hapus="${i}">Hapus</button>
+      </span>
+    </div>
+  </div>`).join("");
+}
+$("listMenu").addEventListener("input",e=>{
+  const t=e.target,i=+t.dataset.i,f=t.dataset.f;if(!f)return;
+  const m=S.menu[i];
+  m[f]=t.type==="checkbox"?t.checked:t.value;
+  if(f==="tipe"){
+    m.tujuan=m.tipe==="halaman"?(S.halaman[0]?.id||""):m.tipe==="kategori"?"Semua":"https://";
+    renderMenu();
+  }
+  if(f==="tampil")t.closest(".item").classList.toggle("mati",!t.checked);
+  tandai();
+});
+$("listMenu").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.naik){const i=+d.naik;[S.menu[i-1],S.menu[i]]=[S.menu[i],S.menu[i-1]]}
+  else if(d.turun){const i=+d.turun;[S.menu[i+1],S.menu[i]]=[S.menu[i],S.menu[i+1]]}
+  else if(d.hapus){S.menu.splice(+d.hapus,1)}
+  else return;
+  renderMenu();tandai();
+});
+$("tambahMenu").addEventListener("click",()=>{
+  S.menu.push({label:"MENU BARU",tipe:"link",tujuan:"https://",tabBaru:false,tampil:true});
+  renderMenu();tandai();
+  $("ml"+(S.menu.length-1)).focus();
+});
+
+/* ---------- HALAMAN ---------- */
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"halaman"}
+function renderHal(){
+  $("listHal").innerHTML=S.halaman.map((h,i)=>`
+  <div class="item">
+    <div class="baris">
+      <div><label for="hj${i}">Judul</label><input id="hj${i}" data-h="${i}" data-f="judul" value="${esc(h.judul)}"></div>
+      <div><label for="hi${i}">ID (untuk link)</label><input id="hi${i}" data-h="${i}" data-f="id" value="${esc(h.id)}"><div class="bantu">Alamatnya: index.html#${esc(h.id)}</div></div>
+    </div>
+    <div class="f"><label for="hx${i}">Isi</label><textarea id="hx${i}" data-h="${i}" data-f="isi" rows="5">${esc(h.isi)}</textarea></div>
+    <div class="aksi"><span class="kanan"><button class="btn hapus" data-hapush="${i}">Hapus halaman</button></span></div>
+  </div>`).join("");
+}
+$("listHal").addEventListener("input",e=>{
+  const t=e.target,i=+t.dataset.h,f=t.dataset.f;if(!f)return;
+  if(f==="id"){
+    const lama=S.halaman[i].id,baru=slug(t.value);
+    S.halaman[i].id=baru;
+    S.menu.forEach(m=>{if(m.tipe==="halaman"&&m.tujuan===lama)m.tujuan=baru});
+    t.nextElementSibling.textContent="Alamatnya: index.html#"+baru;
+  }else S.halaman[i][f]=t.value;
+  if(f!=="isi")renderMenu();
+  tandai();
+});
+$("listHal").addEventListener("click",e=>{
+  const b=e.target.closest("[data-hapush]");if(!b)return;
+  S.halaman.splice(+b.dataset.hapush,1);renderHal();renderMenu();tandai();
+});
+$("tambahHal").addEventListener("click",()=>{
+  let id="halaman-baru",n=2;while(S.halaman.some(h=>h.id===id))id="halaman-baru-"+n++;
+  S.halaman.push({id,judul:"Halaman baru",isi:""});renderHal();renderMenu();tandai();
+});
+
+/* ---------- INFO SITUS ---------- */
+const peta={sNama:"nama",sDesk:"deskripsi",sFoot:"footer",cUtama:"utama",cGelap:"gelap",cAksen:"aksen"};
+function renderSitus(){for(const id in peta)$(id).value=S.situs[peta[id]]||""}
+for(const id in peta)$(id).addEventListener("input",e=>{
+  S.situs[peta[id]]=e.target.value;
+  if(id[0]==="c")terapkanWarna(S.situs);
+  tandai();
+});
+
+/* ---------- SIMPAN ---------- */
+function status(t,k){$("status").textContent=t;$("status").className="status "+(k||"")}
+function tandai(){ubah=true;status("Ada perubahan yang belum disimpan.")}
+function cek(){
+  if(S.menu.some(m=>!String(m.label).trim()))return"Ada menu yang namanya kosong.";
+  if(S.menu.some(m=>m.tipe==="link"&&linkAman(m.tujuan)==="#"))return"Ada link yang alamatnya tidak valid.";
+  const ids=S.halaman.map(h=>h.id);if(new Set(ids).size!==ids.length)return"ID halaman ada yang sama.";
+  return"";
+}
+$("simpan").addEventListener("click",async()=>{
+  const salah=cek();if(salah){status(salah,"err");return}
+  if(API_URL&&!$("sandi").value){status("Isi sandi admin dulu.","err");$("sandi").focus();return}
+  $("simpan").disabled=true;status("Menyimpan…");
+  try{await simpanSetelan(S,$("sandi").value);ubah=false;status("Tersimpan. Buka situs untuk melihat hasilnya.","ok")}
+  catch(err){status(err.message||"Gagal menyimpan.","err")}
+  $("simpan").disabled=false;
+});
+addEventListener("beforeunload",e=>{if(ubah){e.preventDefault();e.returnValue=""}});
+
+$("salinJson").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(JSON.stringify(S,null,2));status("Setelan disalin.","ok")}
+  catch(e){status("Tidak bisa menyalin di browser ini.","err")}
+});
+$("reset").addEventListener("click",()=>$("konfirmReset").hidden=false);
+$("batalReset").addEventListener("click",()=>$("konfirmReset").hidden=true);
+$("yaReset").addEventListener("click",()=>{
+  S=salin(SETELAN_DEFAULT);$("konfirmReset").hidden=true;
+  renderSitus();renderMenu();renderHal();terapkanWarna(S.situs);tandai();
+});
+
+$("mode").textContent=API_URL
+  ?"Terhubung ke Google Sheets. Perubahan berlaku untuk semua pengunjung setelah disimpan."
+  :"Mode demo: setelan hanya tersimpan di browser ini. Isi API_URL di config.js supaya berlaku untuk semua pengunjung.";
+$("mode").classList.toggle("on",!!API_URL);
+if(!API_URL)$("sandi").hidden=true;
+
+muatSetelan().then(s=>{S=s;terapkanWarna(S.situs);renderSitus();renderMenu();renderHal()});
+}
+</script>
+</body>
+</html>
